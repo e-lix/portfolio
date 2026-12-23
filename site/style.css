@@ -51,6 +51,7 @@ figure { margin: 20px 0 22px; } figure img { display: block; width: 100%; height
 .app ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; } .app li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; background: #151515; border-left: 3px solid #fff; border-radius: 8px; padding: 11px 14px; }
 .app li b { font-size: 16px; } .app li span { grid-row: 2; color: #a6a6a6; } .app em { font-style: normal; color: #f39a3d; font-weight: 600; } .app small { grid-column: 1 / -1; font-size: 13px; margin-top: 4px; }
 .app i { font-style: normal; font-weight: 600; background: #c81e1e; color: #fff; border-radius: 4px; padding: 2px 8px; margin-right: 8px; } .app u { text-decoration: none; font-weight: 600; } .ok { color: #3ecf74; } .bad { color: #ff6b6b; } .part { color: #f39a3d; } .late { border-color: #e03131 !important; } .soon { border-color: #f39a3d !important; }
+.rules { list-style: disc; margin: 12px 0; padding-left: 22px; max-width: 60ch; } .rules li { margin-top: 6px; } .rules li::marker { color: var(--amber); }
 .tech { color: var(--soft); font-size: 16px; }
 .aside { border-top: 1px solid var(--line); padding-top: 24px; color: var(--soft); max-width: 62ch; }
 .flow { display: flex; margin: 24px 0; gap: 26px; }

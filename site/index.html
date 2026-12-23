@@ -54,16 +54,17 @@
   </article>
 
   <article>
-    <h3>A diagnostic board for elevators</h3>
-    <p class="status">2026</p>
-    <p>I designed, built and beta tested an ESP32 diagnostic board for elevators.</p>
+    <h3>A stock app, in use within a week</h3>
+    <p class="status">Monde Ascenseur, in use since December 2026</p>
+    <p>I designed and launched an app that tracks elevator doors across two depots. It follows standard stock-control rules:</p>
+    <ul class="rules"><li>Nobody can approve their own stock movement.</li><li>Records are never edited or deleted. A mistake is corrected with a new entry.</li><li>Nobody types in a stock figure. It's always the sum of approved movements.</li><li>Regular counts check the shelves against the app.</li></ul>
+    <p class="tech">React, Supabase, PostgreSQL, Android tablets</p>
   </article>
 
   <article>
-    <h3>Elevator doors, counted properly</h3>
-    <p class="status">Monde Ascenseur, in use since December 2026</p>
-    <p>A stock app for two depots. Nobody types in a stock figure: it's always the sum of approved movements, and nobody can approve their own. Mistakes are corrected with a new entry, so the history stays intact.</p>
-    <p class="tech">React, Supabase, PostgreSQL, Android tablets</p>
+    <h3>A diagnostic board for elevators</h3>
+    <p class="status">2026</p>
+    <p>I designed, built and beta tested an ESP32 diagnostic board for elevators.</p>
   </article>
 
   <article>
@@ -73,9 +74,10 @@
   </article>
 
   <article>
-    <h3>One access module, two elevators</h3>
+    <h3>One card reader, two elevators</h3>
     <p class="status">Monde Ascenseur</p>
-    <p>I designed a wiring change that lets a single access-control module serve two elevators. It saved the client about €2,500.</p>
+    <figure><img src="access-reader.jpg" width="1200" height="696" loading="lazy" alt="A card reader on the wall between two elevators, each with its own call button and floor display."><figcaption>One reader on the wall, serving the elevator on each side.</figcaption></figure>
+    <p>The client has two buildings, each with 11 floors and two elevators side by side. Normally each elevator needs its own card reader on every floor. I designed the wiring so both can share one. That meant 22 readers instead of 44 and, at around €100 each, a saving of about €2,200.</p>
   </article>
 
   <article>
