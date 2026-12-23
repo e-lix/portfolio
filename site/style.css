@@ -1,0 +1,87 @@
+:root {
+  color-scheme: light dark;
+  --steel: #dfe3e4; --plate: #f3f5f5; --ink: #16191a; --soft: #485154; --line: #b7bfc1;
+  --amber: #96400a; --lamp: #ef7d27; --door: #c3cacc; --door-edge: #98a2a5;
+  --sign: "DIN Alternate", Bahnschrift, "Roboto Condensed", "Arial Narrow", sans-serif;
+  --text: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --steel: #15181a; --plate: #202527; --ink: #eef1f1; --soft: #a9b3b5; --line: #3b4347; --amber: #ffa661; --door: #394145; --door-edge: #586266; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--steel); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; background: var(--steel); color: var(--ink); font: 400 18px/1.6 var(--text); }
+h1, h2, h3, p, ol, dl, dd { margin: 0; padding: 0; } ol { list-style: none; }
+h1, h2, h3, .name, .display, .panel { font-family: var(--sign); }
+a { color: inherit; } :focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 16px; z-index: 9; background: var(--plate); padding: 10px 16px; }
+
+main { max-width: 1080px; margin: 0 auto; padding: 0 244px 0 40px; }
+section { padding: 96px 0 0; }
+section:last-child { padding-bottom: 140px; }
+h1 { font-size: clamp(42px, 5.6vw, 68px); line-height: 1.02; letter-spacing: -.015em; font-weight: 700; text-wrap: balance; }
+h2 { font-size: clamp(32px, 4vw, 44px); line-height: 1.1; font-weight: 700; margin-bottom: 36px; text-wrap: balance; }
+h3 { font-size: 24px; line-height: 1.2; font-weight: 700; text-wrap: balance; }
+.name { font-size: 22px; font-weight: 700; color: var(--amber); margin-bottom: 14px; }
+.lead { font-size: 20px; line-height: 1.55; color: var(--soft); max-width: 34em; margin-top: 22px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.btn { display: inline-flex; align-items: center; min-height: 50px; padding: 10px 22px; border-radius: 6px; font-weight: 600; text-decoration: none; background: var(--plate); overflow-wrap: anywhere; }
+.btn.main { background: var(--ink); color: var(--steel); }
+.btn:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* The elevator car: doors slide open on the photo once, when the page loads. */
+.hello { min-height: 100vh; min-height: 100svh; padding: 56px 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.car { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border: 10px solid var(--door-edge); border-bottom-width: 16px; border-radius: 4px; background: var(--door); }
+.car img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.door { position: absolute; top: 0; bottom: 0; width: 50%; left: 0; background: var(--door); border-right: 2px solid var(--door-edge); transform: translateX(-86%); }
+.door + .door { left: 50%; border-right: 0; border-left: 2px solid var(--door-edge); transform: translateX(86%); }
+@media (prefers-reduced-motion: no-preference) {
+  .door { animation: left 1.5s .5s cubic-bezier(.65,0,.25,1) backwards; } .door + .door { animation-name: right; }
+  @keyframes left { from { transform: none; } } @keyframes right { from { transform: none; } }
+}
+
+article { padding: 28px 0 32px; border-top: 1px solid var(--line); }
+article p, .jobs p { max-width: 62ch; } article p + p, .flow + p { margin-top: 12px; }
+.status, article .status { color: var(--amber); font-weight: 600; font-size: 16px; margin: 4px 0 12px; }
+figure { margin: 20px 0 22px; } figure img { display: block; width: 100%; height: auto; border-radius: 4px; } figcaption { color: var(--soft); font-size: 15px; margin-top: 8px; }
+/* the app keeps its own dark look in both modes */
+.phone { max-width: 440px; } .app { background: #0a0a0a; color: #f2f2f2; border-radius: 8px; padding: 18px 16px; font-size: 14px; line-height: 1.4; }
+.app p { color: #f05a5a; font-size: 13px; padding-bottom: 12px; border-bottom: 1px solid #262626; } .app p b { display: block; color: #fff; font-size: 19px; }
+.app ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; } .app li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; background: #151515; border-left: 3px solid #fff; border-radius: 8px; padding: 11px 14px; }
+.app li b { font-size: 16px; } .app li span { grid-row: 2; color: #a6a6a6; } .app em { font-style: normal; color: #f39a3d; font-weight: 600; } .app small { grid-column: 1 / -1; font-size: 13px; margin-top: 4px; }
+.app i { font-style: normal; font-weight: 600; background: #c81e1e; color: #fff; border-radius: 4px; padding: 2px 8px; margin-right: 8px; } .app u { text-decoration: none; font-weight: 600; } .ok { color: #3ecf74; } .bad { color: #ff6b6b; } .part { color: #f39a3d; } .late { border-color: #e03131 !important; } .soon { border-color: #f39a3d !important; }
+.tech { color: var(--soft); font-size: 16px; }
+.aside { border-top: 1px solid var(--line); padding-top: 24px; color: var(--soft); max-width: 62ch; }
+.flow { display: flex; margin: 24px 0; gap: 26px; }
+.flow li { position: relative; flex: 1; background: var(--plate); border-radius: 4px; padding: 12px 14px; font-weight: 600; font-size: 16px; line-height: 1.3; }
+.flow small { display: block; font-weight: 400; font-size: 14px; color: var(--soft); margin-top: 3px; }
+.flow li + li::before { content: ""; position: absolute; right: 100%; top: 50%; width: 26px; height: 2px; background: var(--lamp); }
+
+.jobs li { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding: 24px 0; border-top: 1px solid var(--line); }
+.when { color: var(--soft); font-size: 16px; line-height: 1.8; }
+dl > div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 24px; padding: 18px 0; border-top: 1px solid var(--line); }
+dt { font-weight: 600; }
+.contact .lead { margin-top: -20px; }
+
+.panel { position: fixed; z-index: 2; right: max(28px, calc(50vw - 520px)); top: 50%; transform: translateY(-50%); width: 172px; background: #16191a; color: #eef1f1; border-radius: 8px; padding: 14px; }
+.display { background: #050606; color: #ff9440; border-radius: 4px; display: flex; justify-content: center; gap: 12px; align-items: center; font-size: 42px; line-height: 1; padding: 12px 0; margin-bottom: 12px; font-variant-numeric: tabular-nums; } #arrow { font-size: 20px; }
+.panel a { display: flex; align-items: center; gap: 12px; min-height: 48px; text-decoration: none; font-size: 17px; border-radius: 6px; }
+.panel b { width: 36px; height: 36px; border-radius: 50%; border: 2px solid #6d777a; display: grid; place-items: center; flex: none; font-size: 17px; }
+.panel a:hover b { border-color: #ff9440; } .panel a[aria-current] b { border-color: #ff9440; color: #ff9440; }
+
+@media (max-width: 860px) {
+  body { font-size: 17px; }
+  main { padding: 0 max(20px, env(safe-area-inset-right)) calc(80px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
+  section { padding-top: 72px; } section:last-child { padding-bottom: 72px; }
+  .hello { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 24px 0 0; gap: 30px; } .hello .car { order: -1; aspect-ratio: 5 / 4; }
+  .car img { object-position: 50% 35%; }
+  .lead { font-size: 18px; }
+  .flow { flex-direction: column; gap: 18px; } .flow li + li::before { right: auto; left: 26px; top: auto; bottom: 100%; width: 2px; height: 18px; }
+  .jobs li, dl > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .panel { inset: auto 0 0; width: auto; transform: none; border-radius: 0; padding: 6px max(8px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); display: flex; gap: 6px; align-items: center; }
+  .display { font-size: 26px; padding: 9px 10px; margin: 0; gap: 6px; min-width: 58px; } #arrow { font-size: 13px; }
+  .panel ol { flex: 1; display: flex; justify-content: space-between; } .panel li { flex: 1; }
+  .panel a { flex-direction: column; gap: 1px; justify-content: center; font-size: 12px; min-height: 52px; } .panel b { width: 28px; height: 28px; font-size: 14px; }
+}
+@media (max-width: 359px) { .display { display: none; } .btn { padding-left: 12px; padding-right: 12px; font-size: 16px; } } /* the lit button still shows the floor */

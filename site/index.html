@@ -2,16 +2,120 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ilias Bougara</title>
-<meta name="robots" content="noindex">
-<style>
-:root { color-scheme: light dark; --ground: #eaf1f0; --ink: #10282d; --soft: #4a6368; }
-@media (prefers-color-scheme: dark) { :root { --ground: #0b1a1e; --ink: #e6f0ef; --soft: #9fb5b7; } }
-body { margin: 0; min-height: 100vh; min-height: 100dvh; box-sizing: border-box; padding: 32px 24px; display: grid; align-content: end; background: var(--ground); color: var(--ink); font: 400 19px/1.45 ui-rounded, "SF Pro Rounded", system-ui, sans-serif; }
-h1 { margin: 0 0 8px; font-size: clamp(44px, 13vw, 112px); line-height: 1; letter-spacing: -.03em; }
-p { margin: 0; color: var(--soft); }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Ilias Bougara, Electrical Engineer</title>
+<meta name="description" content="Electrical engineer in Oran, Algeria: elevator systems, drives, industrial automation and diagnostic hardware.">
+<meta name="theme-color" content="#dfe3e4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15181a" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Ilias Bougara, Electrical Engineer">
+<meta property="og:description" content="Elevator systems, drives, industrial automation and diagnostic hardware.">
+<meta property="og:image" content="https://iliasbougara.space/ilias.jpg">
+<meta property="og:url" content="https://iliasbougara.space/">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script src="floors.js" defer></script>
 </head>
-<body><main><h1>Ilias Bougara</h1><p>My portfolio is on its way.</p></main></body>
+<body>
+<a class="skip" href="#f3">Skip to projects</a>
+
+<nav class="panel" aria-label="Floors">
+  <p class="display" aria-hidden="true"><span id="arrow">▼</span><span id="floor">4</span></p>
+  <ol>
+    <li><a href="#f4" aria-current="true"><b>4</b><span>Hello</span></a></li>
+    <li><a href="#f3"><b>3</b><span>Projects</span></a></li>
+    <li><a href="#f2"><b>2</b><span>Experience</span></a></li>
+    <li><a href="#f1"><b>1</b><span>Skills</span></a></li>
+    <li><a href="#f0"><b>0</b><span>Contact</span></a></li>
+  </ol>
+</nav>
+
+<main>
+<section id="f4" class="hello">
+  <div>
+    <p class="name">Ilias Bougara</p>
+    <h1>I fix the faults that stall other teams.</h1>
+    <p class="lead">I'm an electrical engineer in Oran, Algeria, and Head of Development at an elevator company. I commission drives, build diagnostic hardware, and design the software that keeps track of 400+ elevators.</p>
+    <p class="actions"><a class="btn main" href="Ilias-Bougara-CV.pdf" download>Download CV</a><a class="btn" href="mailto:professional@iliasbougara.space">professional@iliasbougara.space</a></p>
+  </div>
+  <div class="car"><img src="ilias.jpg" width="720" height="720" alt="A plush figure of Ilias with dark hair, a moustache and an orange puffer jacket"><i class="door"></i><i class="door"></i></div>
+</section>
+
+<section id="f3">
+  <h2>Projects</h2>
+
+  <article>
+    <h3>Maintenance for 400+ elevators, on a phone</h3>
+    <p class="status">Monde Ascenseur, in use</p>
+    <figure class="phone"><div class="app" role="img" aria-label="The app's client list: each client has a city, a number of contracts and a payment status of paid, partly paid or expired."><p>Owner<b>Clients</b></p><ul><li class=""><b>Résidence Exemple</b><span>Oran</span><em>Privé</em><small><i>4 contrats</i> <u class="ok">Payé</u></small></li><li class="late"><b>Hôtel Exemple</b><span>Oran</span><em>Privé</em><small><i>1 contrat</i> <u class="bad">Expiré</u></small></li><li class="soon"><b>Cité Exemple</b><span>Mascara</span><em>État</em><small><i>12 contrats</i> <u class="part">Partiel</u></small></li></ul></div><figcaption>The client list, redrawn with made-up clients.</figcaption></figure>
+    <p>A mobile app for planned maintenance, breakdowns and work orders. Technicians, managers, the office and owners each get their own screens. Technicians can collect a signature, produce a PDF report, and save work offline to send once they're back in range.</p>
+    <p class="tech">React Native, Supabase, PostgreSQL</p>
+  </article>
+
+  <article>
+    <h3>A diagnostic board for elevators</h3>
+    <p class="status">2026</p>
+    <p>I designed, built and beta tested an ESP32 diagnostic board for elevators.</p>
+  </article>
+
+  <article>
+    <h3>Elevator doors, counted properly</h3>
+    <p class="status">Monde Ascenseur, in use since December 2026</p>
+    <p>A stock app for two depots. Nobody types in a stock figure: it's always the sum of approved movements, and nobody can approve their own. Mistakes are corrected with a new entry, so the history stays intact.</p>
+    <p class="tech">React, Supabase, PostgreSQL, Android tablets</p>
+  </article>
+
+  <article>
+    <h3>A drive set up without the supplier</h3>
+    <p class="status">Monde Ascenseur</p>
+    <p>I programmed and commissioned a KEB elevator drive without the manufacturer's parameter file. The company no longer has to rely on the supplier to set one up.</p>
+  </article>
+
+  <article>
+    <h3>One access module, two elevators</h3>
+    <p class="status">Monde Ascenseur</p>
+    <p>I designed a wiring change that lets a single access-control module serve two elevators. It saved the client about €2,500.</p>
+  </article>
+
+  <article>
+    <h3>A machine everyone had given up on</h3>
+    <p class="status">TapidOr, 2023</p>
+    <p>A winding machine had been dead for two years and was being stripped for parts. In my first month I found the fault, sourced the parts and had it rebuilt in 10 days. That earned me a performance bonus.</p>
+  </article>
+
+  <p class="aside">On the software projects, I design the system, the rules and the tests, and use AI-assisted development to build them.</p>
+</section>
+
+<section id="f2">
+  <h2>Experience</h2>
+  <ol class="jobs">
+    <li><p class="when">Dec 2025 to now</p><div><h3>Electromechanical Engineer, Head of Development</h3><p class="status">Monde Ascenseur, Oran</p><p>I'm the department's only engineer. I also handle electrical and communication faults passed on by field teams, and I built the company's website.</p></div></li>
+    <li><p class="when">Sep 2024 to Nov 2025</p><div><h3>Electrician and Automation Technician</h3><p class="status">Coca-Cola SBOA, Oued Tlélat</p><p>Within three months I was solely responsible for an electrician shift covering three production lines and the water-treatment plant. I changed and deployed PLC programs, and cleared faults on Profibus, Profinet and AS-i networks.</p></div></li>
+    <li><p class="when">Mar to Sep 2024</p><div><h3>Electrician</h3><p class="status">SARL Benali, Oran</p><p>Wired and tested low-voltage industrial control cabinets from schematics.</p></div></li>
+    <li><p class="when">Mar 2023 to Feb 2024</p><div><h3>Maintenance Technician</h3><p class="status">TapidOr, Es-Sénia</p><p>Fixed electrical and mechanical faults across the production equipment, including ones that had blocked other technicians.</p></div></li>
+    <li><p class="when">Jul to Sep 2022</p><div><h3>Utility Technician, internship</h3><p class="status">Hamoud Boualem, Oued Tlélat</p><p>Checked technical drawings and calculations for equipment.</p></div></li>
+  </ol>
+</section>
+
+<section id="f1">
+  <h2>Skills and education</h2>
+  <dl>
+    <div><dt>Drives and motor control</dt><dd>Programming, commissioning and troubleshooting VFDs (KEB, WEG and others), V/f and vector control, PWM</dd></div>
+    <div><dt>Automation</dt><dd>Siemens TIA Portal, SIMATIC Manager (STEP7), Profibus, Profinet, AS-i, sensors, actuators and instrumentation</dd></div>
+    <div><dt>Elevators</dt><dd>Controller diagnostics across brands, access-control integration</dd></div>
+    <div><dt>Maintenance</dt><dd>Fault diagnosis, machine rebuilds, low-voltage control cabinets, CMMS</dd></div>
+    <div><dt>Hardware and software</dt><dd>ESP32, MQTT, MATLAB/Simulink, PowerSim, AI-assisted app development</dd></div>
+    <div><dt>Education</dt><dd>Master's in Electrotechnics, Electrical Control, 2022. Thesis on motor current control with PWM.<br>Bachelor's in Electrotechnics, 2020.<br>Both at USTO-MB, Oran.</dd></div>
+    <div><dt>Languages</dt><dd>Arabic, native. English, fluent. French, full understanding and basic speaking.</dd></div>
+  </dl>
+</section>
+
+<section id="f0" class="contact">
+  <h2>Got a fault nobody can find?</h2>
+  <p class="lead">Tell me what it's doing.</p>
+  <p class="actions"><a class="btn main" href="mailto:professional@iliasbougara.space">professional@iliasbougara.space</a><a class="btn" href="Ilias-Bougara-CV.pdf" download>Download CV</a></p>
+</section>
+</main>
+</body>
 </html>
